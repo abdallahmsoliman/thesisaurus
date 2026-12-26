@@ -1,4 +1,4 @@
-const test = require("node:test"), assert = require("node:assert"), Match = require("../match.js");
+const test = require("node:test"), assert = require("node:assert"), Match = require("../code/match.js");
 const t = (title, more = {}) => ({ title, tags: [], skills: [], topics: [], group: "", text: "", people: [], day: "2026-01-01", ...more });
 
 test("the best match comes first and says why", () => {
