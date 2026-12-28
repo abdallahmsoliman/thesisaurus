@@ -4,7 +4,7 @@
 
 **For students who need a thesis and do not know where to look.**
 
-![The first page of Thesisaurus, with a dinosaur in a graduation cap](assets/home.png)
+![The first page of Thesisaurus, with a dinosaur in a graduation cap on a small island](assets/home.png)
 
 **Status:** Online. [Try it live](https://abdallahmsoliman.github.io/thesisaurus/)
 
@@ -45,6 +45,7 @@ Thesis topics are hidden on many small pages. Thesisaurus digs them up and puts 
 This project stands on open work. Thank you to the people who made it.
 
 - The public pages of thirteen groups and companies. Politecnico di Milano: Mechanical Systems, DEIB, the Space Propulsion Laboratory, SUPER, PoliMill, SIAMS and IC Labs. Italy: IRMA L@B in Bologna, CARI in Brescia, PIC4SeR in Turin and PRISMA Lab in Naples. Companies: Leonardo and Bosch.
+- [Dela Gothic One](https://github.com/syakuzen/DelaGothic), [M PLUS Rounded 1c](https://fonts.google.com/specimen/M+PLUS+Rounded+1c), [Lalezar](https://github.com/BornaIz/Lalezar) and [Cairo](https://github.com/Gue3bara/Cairo) (Open Font License): the letters. They are inside the app, so your browser asks nobody else for them.
 - [pypdf](https://github.com/py-pdf/pypdf) (BSD licence): reads the proposals of PRISMA Lab, which are PDF files. Only the collector needs it.
 - [pytest](https://github.com/pytest-dev/pytest) (MIT licence): runs the tests. The app itself uses no library.
 
@@ -91,6 +92,7 @@ Or only one source: `python collect.py "Leonardo"`.
 | Path | Contents |
 |---|---|
 | `code/index.html`, `code/style.css`, `code/app.js` | the page |
+| `code/island.css`, `code/fonts/` | the island theme and its letters |
 | `code/match.js` | the search and the email |
 | `code/language.js`, `code/arabic.js` | the Arabic version |
 | `code/collect.py` | collects the proposals |

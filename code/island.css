@@ -1,0 +1,58 @@
+/* The Archipelago theme on Thesisaurus: the dinosaur lives on its own island. It is loaded after style.css.
+   The rules of the theme: one ink line, two flat tones, one colour for the app, and a level sea. */
+:root { --paper: #fff; --ink: #12233d; --soft: #4b5d78; --sand: #d8f3fd; --sand2: #12233d; --foam: #d8f3fd; --sky: #8fdcf8; --water: #0b6fa4; --moss: #1f5a41; --shade: #163f30; --amber: #ffd23f; --round: 22px;
+  --title: "Dela Gothic One", "Arial Black", "Segoe UI Black", sans-serif; --text: "M PLUS Rounded 1c", "Segoe UI", system-ui, sans-serif;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 18'%3E%3Cpath d='M0 9c12-9 24-9 36 0s24 9 36 0v9H0z'/%3E%3C/svg%3E"); }
+[dir=rtl] { --title: "Lalezar", "Segoe UI", Tahoma, sans-serif; --text: "Cairo", "Segoe UI", Tahoma, sans-serif; }
+body, [dir=rtl] body { font-family: var(--text); overflow-x: clip; } [dir=rtl] :is(button, input, select, textarea) { font-family: var(--text); }
+h1, .name, .page h2, dialog h2, [dir=rtl] :is(h1, .page h2, dialog h2) { font-family: var(--title); font-weight: 400; letter-spacing: 0; } h1 { line-height: 1.08; } .page h2 { font-size: 1.4rem; }
+.finds h2, .spots h3, .state h3, [dir=rtl] :is(.finds h2, .spots h3, .state h3) { font-family: var(--text); font-weight: 700; }
+:is(a, button, input, select, textarea):focus-visible { outline-color: var(--water); outline-offset: 3px; }
+
+/* Header: foam from side to side, closed by a wave */
+header { position: relative; z-index: 2; padding-block: 14px 32px; }
+header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--foam); }
+header::after, .dig::after { content: ""; position: absolute; inset: auto calc(50% - 50vw) -1px; height: 18px; background: #fff; -webkit-mask: var(--wave) 0 0 / 72px 18px repeat-x; mask: var(--wave) 0 0 / 72px 18px repeat-x; }
+body:has(#find:not([hidden])) header::after { background: var(--sky); }
+.name img { width: 52px; height: 52px; } nav a { padding: 9px 15px; border-radius: 99px; } nav a:hover { background: #fff; }
+#count { background: var(--amber); }
+
+/* Buttons and fields: an ink line, and two flat tones */
+input, select, textarea, .field input { border: 2.5px solid var(--ink); border-radius: 14px; }
+button, .button { min-height: 46px; padding: 9px 20px 11px; border: 2.5px solid var(--ink); border-radius: 99px; background: linear-gradient(var(--moss) 82%, var(--shade) 82%); color: #fff; transition: transform .12s; }
+button:hover, .button:hover { filter: none; transform: translateY(-2px); } button:active, .button:active { transform: translateY(1px); }
+.plain, .language, .chips button { background: #fff; color: var(--ink); } .language { min-height: 44px; border: 2.5px solid var(--ink); font-family: var(--text); }
+.star, .x, .link, .try button { border: 0; background: none; } .star { color: #8a5a00; } .x { color: var(--ink); } .link { padding: 0; color: var(--moss); } .try button { padding: 3px 0; color: var(--ink); }
+.chips button { min-height: 44px; padding: 7px 15px; } .chips [aria-pressed=true] { background: var(--moss); color: #fff; }
+
+/* The first page: the dinosaur on its island */
+.dig { position: relative; background: var(--sky); } .dig::before { content: ""; position: absolute; inset: auto 0 0; height: 84px; background: var(--water); }
+.top { position: relative; min-height: 440px; padding-block: 40px 0; } .top > div { align-self: center; padding-bottom: 96px; }
+.dino { max-height: 400px; margin-bottom: 0; } .puff { position: absolute; width: 190px; fill: #fff; }
+
+/* One proposal */
+.finds { gap: 24px; } .finds li { padding: 20px; border: 2.5px solid var(--ink); border-radius: var(--round); background: #fff; } .finds li::before { display: none; }
+.who { padding-inline-end: 40px; } .who b, .company .who b { display: inline-block; margin-inline-end: 4px; padding: 2px 11px; border-radius: 99px; background: var(--foam); color: var(--ink); } .company .who b { background: #ffe58f; }
+.finds h2 { margin-inline: 0; } .star { top: 10px; inset-inline-end: 10px; } mark { border-radius: 99px; background: #ffe58f; }
+
+/* The other pages */
+.spots { gap: 20px; } .spots li { padding: 16px 18px; border: 2.5px solid var(--ink); border-radius: var(--round); }
+.state article { margin-bottom: 14px; padding: 16px 18px; border: 2.5px solid var(--ink); border-radius: var(--round); }
+.empty { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: var(--round); background: var(--foam); color: var(--ink); } .empty::before { content: ""; flex: none; width: 52px; height: 52px; background: url(../assets/fog.svg) center / contain no-repeat; }
+.steps { padding: 0; list-style: none; counter-reset: n; } .steps li { position: relative; padding-inline-start: 58px; min-height: 42px; } .steps li::before { counter-increment: n; content: counter(n); position: absolute; inset-inline-start: 0; top: 2px; width: 42px; height: 42px; display: grid; place-items: center; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--amber); font: 400 1.1rem/1 var(--title); }
+dialog { border: 2.5px solid var(--ink); } dialog::backdrop { background: #12233dc0; }
+
+/* The sea is also the end of the page */
+footer { position: relative; margin-top: 80px; padding-block: 30px 26px; color: #fff; } footer a { color: #fff; }
+footer::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--water); }
+footer::after { content: ""; position: absolute; inset: -17px calc(50% - 50vw) auto; height: 18px; background: var(--water); -webkit-mask: var(--wave) 0 0 / 72px 18px repeat-x; mask: var(--wave) 0 0 / 72px 18px repeat-x; }
+
+@media (max-width: 820px) { .top { min-height: 0; padding-top: 28px; } .top > div { padding-bottom: 0; } .dino { max-width: 290px; } .puff { display: none; } }
+@media (max-width: 560px) { nav a { padding-inline: 11px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+/* Small details */
+input, select, textarea, [dir=rtl] :is(input, select, textarea) { font-weight: 400; } .finds .buttons { gap: 8px; } .finds .buttons > * { padding-inline: 14px; }
+header::after, .dig::after { -webkit-mask: var(--wave) 0 0 / 72px 18px repeat-x, linear-gradient(#000 0 0) 0 100% / 100% 3px no-repeat; mask: var(--wave) 0 0 / 72px 18px repeat-x, linear-gradient(#000 0 0) 0 100% / 100% 3px no-repeat; }
+body { display: flex; flex-direction: column; min-height: 100vh; } main { flex: 1; width: 100%; }
+[dir=rtl] .puff:first-child { right: auto !important; left: 4%; }
